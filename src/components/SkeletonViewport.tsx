@@ -400,13 +400,18 @@ export function SkeletonViewport({
     const regionMeshesNames = new Set(
       BONES.filter((b) => b.region === region).flatMap((b) => b.meshNames)
     );
-    // Focus on left-side or single meshes when hand/foot/upper_limb so camera zooms tightly on ONE hand/foot instead of both!
+    // Focus on one side (x >= 0) when hand/foot so camera zooms tightly on ONE hand/foot
     let targetMeshes = meshesRef.current.filter((m) =>
       regionMeshesNames.has(m.name)
     );
     if (region === 'hand' || region === 'foot') {
-      const singleSide = targetMeshes.filter((m) => !m.name.endsWith('.001'));
-      if (singleSide.length > 0) targetMeshes = singleSide;
+      const oneSide = targetMeshes.filter((m) => {
+        const b = new THREE.Box3().setFromObject(m);
+        const c = new THREE.Vector3();
+        b.getCenter(c);
+        return c.x >= 0;
+      });
+      if (oneSide.length > 0) targetMeshes = oneSide;
     }
 
     const angle =
