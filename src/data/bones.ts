@@ -489,11 +489,16 @@ export function getBoneByMeshName(meshName: string): BoneEntry | undefined {
   return meshToBoneMap.get(meshName) ?? meshToBoneMap.get(sanitizeMeshName(meshName));
 }
 
-// Helper: decide whether a node in Z-Anatomy body.glb belongs to the skeleton
+// Helper: decide whether a node in Z-Anatomy body.glb is an actual bone (whitelist)
+const BONE_WHITELIST_RE =
+  /\b(bone|bones|cranium|mandible|maxilla|vomer|hyoid|malleus|incus|stapes|atlas|axis|vertebra|sacrum|coccyx|sternum|xiphoid|rib|clavicle|scapula|humerus|radius|ulna|femur|patella|tibia|fibula|talus|calcaneus|phalanx|metacarpal|metatarsal)\b/i;
+
 const NON_SKELETAL_RE =
   /muscle|bursa|sheath|ligament|tendon|artery|vein|nerve|cartilage|gland|node|fascia|retinaculum|aponeurosis|capsule|meniscus|labrum|disc|pad|membrane|fold|duct|septum|incisor|canine|premolar|molar|tooth/i;
 
 export function isSkeletalMeshName(name: string): boolean {
   if (!name) return false;
-  return !NON_SKELETAL_RE.test(name);
+  // Normalize Three.js sanitized names (e.g. "Scaphoid_bone001" -> "Scaphoid bone")
+  const normalized = name.replace(/_/g, ' ').replace(/\d+$/g, '').trim();
+  return BONE_WHITELIST_RE.test(normalized) && !NON_SKELETAL_RE.test(normalized);
 }

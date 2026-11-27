@@ -117,7 +117,10 @@ export function App() {
       }
 
       if (mode === 'click') {
-        if (feedback) return; // already answered, click Next
+        if (feedback) {
+          startQuestion(region, progress, questionBone.id);
+          return;
+        }
         const isCorrect = bone?.id === questionBone.id;
         const nextProg = recordAnswer(progress, questionBone.id, isCorrect);
         setProgress(nextProg);
@@ -130,7 +133,7 @@ export function App() {
         });
       }
     },
-    [mode, feedback, questionBone, progress]
+    [mode, feedback, questionBone, progress, region, startQuestion]
   );
 
   const handleMcqSelect = (choice: BoneEntry) => {
