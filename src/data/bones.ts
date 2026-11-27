@@ -139,6 +139,76 @@ export const BONES: BoneEntry[] = [
     etymology: 'Av grekiskans bokstav Y (hyoeides = U-formad).',
     memoryHook: 'Svävar fritt i halsen utan led till något annat ben!',
   },
+  {
+    id: 'vomer',
+    latin: 'Vomer',
+    aliases: ['vomer', 'plogben', 'plogbenet'],
+    swedish: 'Plogbenet',
+    region: 'head',
+    meshNames: ['Vomer'],
+    etymology: 'Latin "vomer" = plogbill (spetsen på en gammaldags plog).',
+    memoryHook: 'Bildar bakre/nedre delen av nässkiljeväggen.',
+  },
+  {
+    id: 'os_palatinum',
+    latin: 'Os palatinum',
+    aliases: ['palatinum', 'os palatinum', 'palatine bone', 'gomben'],
+    swedish: 'Gombenet',
+    region: 'head',
+    meshNames: ['Palatine bone', 'Palatine bone.001'],
+    etymology: 'Latin "palatum" = gom.',
+    memoryHook: 'L-format ben bakom överkäken som bildar bakre delen av hårda gommen.',
+  },
+  {
+    id: 'os_lacrimale',
+    latin: 'Os lacrimale',
+    aliases: ['lacrimale', 'os lacrimale', 'lacrimal bone', 'tårben'],
+    swedish: 'Tårbenet',
+    region: 'head',
+    meshNames: ['Lacrimal bone', 'Lacrimal bone.001'],
+    etymology: 'Latin "lacrima" = tår.',
+    memoryHook: 'Ansiktets minsta ben – sitter i inre ögonvrån där tårkanalen går ned.',
+  },
+  {
+    id: 'concha_nasalis_inferior',
+    latin: 'Concha nasalis inferior',
+    aliases: ['concha nasalis inferior', 'inferior nasal concha', 'nässnäcka'],
+    swedish: 'Nedre näsmusslan',
+    region: 'head',
+    meshNames: ['Inferior nasal concha bone', 'Inferior nasal concha bone.001'],
+    etymology: 'Latin "concha" = snäcka/mussla – rullad som en snäcka för att virvla och värma inandningsluften.',
+    memoryHook: 'Den enda av de tre näsmusslorna som är ett helt eget ben.',
+  },
+  {
+    id: 'malleus',
+    latin: 'Malleus',
+    aliases: ['malleus', 'hammaren'],
+    swedish: 'Hammaren (hörselben)',
+    region: 'head',
+    meshNames: ['Malleus', 'Malleus.001'],
+    etymology: 'Latin "malleus" = hammare.',
+    memoryHook: 'Yttre hörselbenet – sitter fäst vid trumhinnan och slår mot städet (slå på Röntgenläge!).',
+  },
+  {
+    id: 'incus',
+    latin: 'Incus',
+    aliases: ['incus', 'städet'],
+    swedish: 'Städet (hörselben)',
+    region: 'head',
+    meshNames: ['Incus', 'Incus.001'],
+    etymology: 'Latin "incus" = städ (smedens städ).',
+    memoryHook: 'Mellersta hörselbenet – tar emot vibrationer från hammaren.',
+  },
+  {
+    id: 'stapes',
+    latin: 'Stapes',
+    aliases: ['stapes', 'stigbygeln'],
+    swedish: 'Stigbygeln (hörselben)',
+    region: 'head',
+    meshNames: ['Stapes.002', 'Stapes.003'],
+    etymology: 'Senlatin "stapes" = stigbygel.',
+    memoryHook: 'Människokroppens allra minsta ben – bara ca 3 mm långt!',
+  },
 
   // === THORAX & SPINE ===
   {
@@ -469,7 +539,135 @@ export const BONES: BoneEntry[] = [
     etymology: 'Grekiska "kybos" = kub / tärning.',
     memoryHook: 'Tiger Cubs Need MIL**C** – sitter på fotens utsida (lilltåsidan).',
   },
+  {
+    id: 'ossa_sesamoidea_pedis',
+    latin: 'Ossa sesamoidea pedis',
+    aliases: ['sesamoid bones of foot', 'ossa sesamoidea', 'sesamben'],
+    swedish: 'Fotens sesamben',
+    region: 'foot',
+    meshNames: ['Sesamoid bones of foot', 'Sesamoid bones of foot.001'],
+    etymology: 'Liknar sesamfrön till formen.',
+    memoryHook: 'Två små bönformade ben under stortåns grundled som fungerar som hävstång.',
+  },
 ];
+
+// === PROGRAMMATICALLY GENERATED REPEATED BONES (Vertebrae, Ribs, Metacarpals, Metatarsals, Phalanges) ===
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+const ORDINAL_EN = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth'];
+const FINGER_SV_HAND = ['', 'tummen', 'pekfingret', 'långfingret', 'ringfingret', 'lillfingret'];
+const FINGER_SV_FOOT = ['', 'stortån', 'andra tån', 'tredje tån', 'fjärde tån', 'lilltån'];
+
+// Cervical C3-C7, Thoracic T1-T12, Lumbar L1-L5
+const VERTEBRA_GROUPS: Array<{ prefix: string; count: number; start: number; latinBase: string; svBase: string; hook: string }> = [
+  { prefix: 'C', count: 5, start: 3, latinBase: 'Vertebra cervicalis', svBase: 'Halskota', hook: 'Halskotorna (C1–C7) har hål i tvärutskotten för kotartären.' },
+  { prefix: 'T', count: 12, start: 1, latinBase: 'Vertebra thoracica', svBase: 'Bröstkota', hook: 'Bröstkotorna (T1–T12) har ledytor för revbenen och långa nedåtriktade taggutskott.' },
+  { prefix: 'L', count: 5, start: 1, latinBase: 'Vertebra lumbalis', svBase: 'Ländkota', hook: 'Ländkotorna (L1–L5) har kraftiga, breda kotkroppar för att bära överkroppens tyngd.' },
+];
+
+for (const g of VERTEBRA_GROUPS) {
+  for (let i = 0; i < g.count; i++) {
+    const num = g.start + i;
+    const code = `${g.prefix}${num}`;
+    BONES.push({
+      id: `vertebra_${code.toLowerCase()}`,
+      latin: `${g.latinBase} (${code})`,
+      aliases: [`vertebra ${code.toLowerCase()}`, code.toLowerCase(), `${g.latinBase.toLowerCase()} ${ROMAN[num].toLowerCase()}`],
+      swedish: `${g.svBase} ${code}`,
+      region: 'thorax_spine',
+      meshNames: [`Vertebra ${code}`],
+      etymology: 'Latin "vertebra" = led/kota (av vertere = att vrida).',
+      memoryHook: g.hook,
+    });
+  }
+}
+
+// Ribs I - XII
+for (let i = 1; i <= 12; i++) {
+  const typeNote = i <= 7 ? 'Äkta revben (costa vera) – fäster direkt i sternum.' : i <= 10 ? 'Oäkta revben (costa spuria) – fäster via brosk till revben 7.' : 'Fritt revben (costa fluctuans) – slutar fritt i bukväggen.';
+  BONES.push({
+    id: `costa_${i}`,
+    latin: `Costa ${ROMAN[i]}`,
+    aliases: [`costa ${i}`, `costa ${ROMAN[i].toLowerCase()}`, `${ORDINAL_EN[i].toLowerCase()} rib`, `revben ${i}`],
+    swedish: `${i}:e revbenet`,
+    region: 'thorax_spine',
+    meshNames: [`${ORDINAL_EN[i]} rib`, `${ORDINAL_EN[i]} rib.001`],
+    etymology: 'Latin "costa" = revben / sida.',
+    memoryHook: typeNote,
+  });
+}
+
+// Metacarpals I - V (Hand)
+for (let i = 1; i <= 5; i++) {
+  BONES.push({
+    id: `os_metacarpale_${i}`,
+    latin: `Os metacarpale ${ROMAN[i]}`,
+    aliases: [`os metacarpale ${i}`, `metacarpal ${i}`, `${ORDINAL_EN[i].toLowerCase()} metacarpal bone`, `mellanhandsben ${i}`],
+    swedish: `${i}:e mellanhandsbenet (${FINGER_SV_HAND[i]})`,
+    region: 'hand',
+    meshNames: [`${ORDINAL_EN[i]} metacarpal bone`, `${ORDINAL_EN[i]} metacarpal bone.001`],
+    etymology: 'Grekiska "meta" (efter/bortom) + "karpos" (handlov).',
+    memoryHook: `Räknas alltid från tumsidan (I) till lillfingersidan (V). Detta hör till ${FINGER_SV_HAND[i]}.`,
+  });
+}
+
+// Metatarsals I - V (Foot)
+for (let i = 1; i <= 5; i++) {
+  const mNames =
+    i === 1 || i === 5
+      ? [`${ORDINAL_EN[i]} metatarsal bone.002`, `${ORDINAL_EN[i]} metatarsal bone.003`]
+      : [`${ORDINAL_EN[i]} metatarsal bone`, `${ORDINAL_EN[i]} metatarsal bone.001`];
+  BONES.push({
+    id: `os_metatarsale_${i}`,
+    latin: `Os metatarsale ${ROMAN[i]}`,
+    aliases: [`os metatarsale ${i}`, `metatarsal ${i}`, `${ORDINAL_EN[i].toLowerCase()} metatarsal bone`, `mellanfotsben ${i}`],
+    swedish: `${i}:e mellanfotsbenet (${FINGER_SV_FOOT[i]})`,
+    region: 'foot',
+    meshNames: mNames,
+    etymology: 'Grekiska "meta" (efter) + "tarsos" (fotrot).',
+    memoryHook: `Räknas från stortåsidan (I) till lilltåsidan (V). Detta hör till ${FINGER_SV_FOOT[i]}.`,
+  });
+}
+
+// Phalanges (Hand & Foot)
+const PHALANX_LEVELS: Array<{ key: string; latin: string; sv: string; skipFirst?: boolean }> = [
+  { key: 'Proximal', latin: 'Phalanx proximalis', sv: 'Grundfalang' },
+  { key: 'Middle', latin: 'Phalanx media', sv: 'Mellanfalang', skipFirst: true },
+  { key: 'Distal', latin: 'Phalanx distalis', sv: 'Ändfalang' },
+];
+
+for (const lvl of PHALANX_LEVELS) {
+  for (let i = 1; i <= 5; i++) {
+    if (lvl.skipFirst && i === 1) continue;
+    // Hand
+    BONES.push({
+      id: `phalanx_${lvl.key.toLowerCase()}_hand_${i}`,
+      latin: `${lvl.latin} ${ROMAN[i]} (manus)`,
+      aliases: [`${lvl.latin.toLowerCase()} ${ROMAN[i].toLowerCase()}`, `${lvl.latin.toLowerCase()}`, `${lvl.key.toLowerCase()} phalanx of ${ORDINAL_EN[i].toLowerCase()} finger of hand`],
+      swedish: `${lvl.sv}, ${FINGER_SV_HAND[i]}`,
+      region: 'hand',
+      meshNames: [
+        `${lvl.key} phalanx of ${ORDINAL_EN[i].toLowerCase()} finger of hand`,
+        `${lvl.key} phalanx of ${ORDINAL_EN[i].toLowerCase()} finger of hand.001`,
+      ],
+      etymology: 'Grekiska "phalanx" = slaglinje av soldater (fingrarnas leder står i prydliga rader).',
+      memoryHook: `${lvl.sv} på ${FINGER_SV_HAND[i]} (tummen har bara 2 falanger, övriga fingrar 3).`,
+    });
+    // Foot
+    BONES.push({
+      id: `phalanx_${lvl.key.toLowerCase()}_foot_${i}`,
+      latin: `${lvl.latin} ${ROMAN[i]} (pes)`,
+      aliases: [`${lvl.latin.toLowerCase()} ${ROMAN[i].toLowerCase()}`, `${lvl.latin.toLowerCase()}`, `${lvl.key.toLowerCase()} phalanx of ${ORDINAL_EN[i].toLowerCase()} finger of foot`],
+      swedish: `${lvl.sv}, ${FINGER_SV_FOOT[i]}`,
+      region: 'foot',
+      meshNames: [
+        `${lvl.key} phalanx of ${ORDINAL_EN[i].toLowerCase()} finger of foot`,
+        `${lvl.key} phalanx of ${ORDINAL_EN[i].toLowerCase()} finger of foot.001`,
+      ],
+      etymology: 'Grekiska "phalanx" = slaglinje.',
+      memoryHook: `${lvl.sv} på ${FINGER_SV_FOOT[i]} (stortån har bara 2 falanger, övriga tår 3).`,
+    });
+  }
+}
 
 // Sanitize mesh name the same way Three.js GLTFLoader does (PropertyBinding.sanitizeNodeName)
 export function sanitizeMeshName(name: string): string {
