@@ -7,6 +7,7 @@ import {
   BONES,
   getBoneByMeshName,
   isSkeletalMeshName,
+  sanitizeMeshName,
   type BoneEntry,
   type BoneRegion,
 } from '../data/bones';
@@ -316,11 +317,17 @@ export function SkeletonViewport({
       const highlightedBone = hiId
         ? BONES.find((b) => b.id === hiId)
         : undefined;
-      const highlightedMeshSet = new Set(highlightedBone?.meshNames ?? []);
+      const highlightedMeshSet = new Set(
+        (highlightedBone?.meshNames ?? []).flatMap((n) => [n, sanitizeMeshName(n)])
+      );
       const hoveredName = hoveredMeshRef.current;
       const hoveredBone = hoveredName ? getBoneByMeshName(hoveredName) : undefined;
       const hoveredMeshSet = new Set(
-        hoveredBone ? hoveredBone.meshNames : hoveredName ? [hoveredName] : []
+        hoveredBone
+          ? hoveredBone.meshNames.flatMap((n) => [n, sanitizeMeshName(n)])
+          : hoveredName
+            ? [hoveredName]
+            : []
       );
 
       for (const mesh of meshesRef.current) {
@@ -398,7 +405,9 @@ export function SkeletonViewport({
     }
 
     const regionMeshesNames = new Set(
-      BONES.filter((b) => b.region === region).flatMap((b) => b.meshNames)
+      BONES.filter((b) => b.region === region).flatMap((b) =>
+        b.meshNames.flatMap((n) => [n, sanitizeMeshName(n)])
+      )
     );
     // Focus on one side (x >= 0) when hand/foot so camera zooms tightly on ONE hand/foot
     let targetMeshes = meshesRef.current.filter((m) =>

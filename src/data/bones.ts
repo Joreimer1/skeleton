@@ -471,16 +471,22 @@ export const BONES: BoneEntry[] = [
   },
 ];
 
+// Sanitize mesh name the same way Three.js GLTFLoader does (PropertyBinding.sanitizeNodeName)
+export function sanitizeMeshName(name: string): string {
+  return name.replace(/\s/g, '_').replace(/[.\[\]:\/]/g, '');
+}
+
 // Helper: find which BoneEntry owns a given Three.js mesh name
 const meshToBoneMap = new Map<string, BoneEntry>();
 for (const bone of BONES) {
   for (const m of bone.meshNames) {
     meshToBoneMap.set(m, bone);
+    meshToBoneMap.set(sanitizeMeshName(m), bone);
   }
 }
 
 export function getBoneByMeshName(meshName: string): BoneEntry | undefined {
-  return meshToBoneMap.get(meshName);
+  return meshToBoneMap.get(meshName) ?? meshToBoneMap.get(sanitizeMeshName(meshName));
 }
 
 // Helper: decide whether a node in Z-Anatomy body.glb belongs to the skeleton
